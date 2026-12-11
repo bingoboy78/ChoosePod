@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { EpisodeList } from "@/components/EpisodeList";
@@ -13,6 +14,20 @@ import { parseContentLangs } from "@/lib/catalog/select";
 import { getTopic } from "@/lib/topics";
 
 type Props = PageProps<"/[locale]/[topic]/[podcast]">;
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { locale, topic, podcast: id } = await params;
+  const podcast = findPodcast(id);
+  if (!podcast) return {};
+  return {
+    title: podcast.title,
+    description: podcast.description || podcast.host,
+    alternates: { canonical: `/${locale}/${topic}/${id}` },
+    // Shared podcast links show the show's own cover
+    openGraph: podcast.artworkUrl ? { images: [{ url: podcast.artworkUrl, width: 600, height: 600 }] } : undefined,
+    twitter: { card: "summary" },
+  };
+}
 
 export default function PodcastPage({ params, searchParams }: Props) {
   return (

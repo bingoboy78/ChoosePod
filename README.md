@@ -34,6 +34,12 @@ npm test           # unit tests
 npm run catalog    # rebuild data/catalog.json (about 5–7 minutes)
 ```
 
+## Deploy
+
+Vercel, zero config: import the GitHub repository, keep the defaults. No secrets are needed.
+Every push to `main` (including the nightly catalog commit) redeploys the site.
+`NEXT_PUBLIC_SITE_URL` is optional: set it once a custom domain is attached, so links and previews use it.
+
 ## Status
 
 Work in progress. Plan, decisions and progress are in [docs/PLAN.md](docs/PLAN.md).

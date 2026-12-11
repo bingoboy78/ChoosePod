@@ -1,4 +1,6 @@
 import { Suspense } from "react";
+import type { Metadata } from "next";
+import { languageAlternates } from "@/lib/site";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { Recommendations } from "@/components/Recommendations";
@@ -12,6 +14,17 @@ type Props = PageProps<"/[locale]/[topic]">;
 
 export function generateStaticParams() {
   return TOPICS.map((t) => ({ topic: t.slug }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { locale, topic: slug } = await params;
+  if (!getTopic(slug)) return {};
+  const t = await getTranslations("topics");
+  return {
+    title: t(`items.${slug}.name`),
+    description: t(`items.${slug}.description`),
+    alternates: { canonical: `/${locale}/${slug}`, languages: languageAlternates(`/${slug}`) },
+  };
 }
 
 // The shell (back button) is shared by every topic, so navigation is instant;

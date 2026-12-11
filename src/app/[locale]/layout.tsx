@@ -8,6 +8,7 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { Header } from "@/components/Header";
 import { dirOf, routing } from "@/i18n/routing";
+import { languageAlternates, siteUrl } from "@/lib/site";
 import "../globals.css";
 
 // One family covers Latin, Cyrillic and Hebrew, up to weight 900
@@ -21,9 +22,27 @@ export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
+const OG_LOCALE = { en: "en_US", he: "he_IL", ru: "ru_RU" } as const;
+
 export async function generateMetadata(): Promise<Metadata> {
+  const locale = await rootLocale();
   const t = await getTranslations("meta");
-  return { title: t("title"), description: t("description") };
+  const ogLocale = hasLocale(routing.locales, locale) ? OG_LOCALE[locale] : OG_LOCALE.en;
+  return {
+    metadataBase: new URL(siteUrl()),
+    // Pages set their own short title; the template adds the brand
+    title: { default: t("title"), template: "%s · PodcastPulse" },
+    description: t("description"),
+    alternates: { canonical: `/${locale}`, languages: languageAlternates() },
+    openGraph: {
+      type: "website",
+      siteName: "PodcastPulse",
+      locale: ogLocale,
+      title: t("title"),
+      description: t("description"),
+    },
+    twitter: { card: "summary_large_image" },
+  };
 }
 
 export default async function LocaleLayout({ children }: LayoutProps<"/[locale]">) {
