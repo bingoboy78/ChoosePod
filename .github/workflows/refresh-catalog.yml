@@ -1,0 +1,36 @@
+# Rebuilds data/catalog.json every night and commits it if anything changed.
+# The commit triggers a fresh deploy, so the site always serves a recent snapshot.
+name: Refresh catalog
+
+on:
+  schedule:
+    - cron: "17 3 * * *" # 03:17 UTC daily
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run catalog
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- data/catalog.json; then
+            echo "Catalog unchanged"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add data/catalog.json
+          git commit -m "Refresh podcast catalog"
+          git push
