@@ -1,0 +1,36 @@
+{
+  "meta": {
+    "title": "PodcastPulse: stop scrolling, start listening",
+    "description": "Pick a topic and get 5 popular and 5 rising podcasts, then just 3 episodes to start with. In English, Hebrew and Russian."
+  },
+  "common": {
+    "skipToContent": "Skip to content",
+    "loading": "Loading…",
+    "home": "PodcastPulse home"
+  },
+  "header": {
+    "language": "Interface language"
+  },
+  "hero": {
+    "badge": "Curated, no fluff",
+    "title1": "Stop scrolling.",
+    "title2": "Start listening.",
+    "subtitle": "Pick a topic and get 5 shows everyone listens to plus 5 rising ones worth catching early. Then just the 3 episodes to start with."
+  },
+  "topics": {
+    "heading": "Pick a topic",
+    "open": "Open topic: {name}",
+    "changeTopic": "Change topic",
+    "items": {
+      "true-crime": { "name": "True Crime", "description": "Real cases, investigations and courtroom drama" },
+      "self-growth": { "name": "Self Growth", "description": "Habits, mindset and a better everyday" },
+      "tech-ai": { "name": "Tech & AI", "description": "Gadgets, startups and artificial intelligence" },
+      "money": { "name": "Money & Investing", "description": "Markets, savings and smarter money" },
+      "wellness": { "name": "Wellness", "description": "Body, sleep, nutrition and mental health" },
+      "history": { "name": "History", "description": "Empires, wars and the people behind them" },
+      "science": { "name": "Science", "description": "Space, brain and evolution, explained" },
+      "comedy": { "name": "Comedy", "description": "Laughs for the commute" },
+      "society": { "name": "Society & Culture", "description": "People, ideas and how we live" }
+    }
+  }
+}

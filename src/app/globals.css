@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+/* ---------- Neo-brutalist design tokens ---------- */
+@theme {
+  --color-cream: #f5f1e8;
+  --color-ink: #000000;
+  --color-sun: #ffd84d;
+  --color-bubblegum: #ff7bac;
+  --color-sky: #70a7ff;
+  --color-lime: #b9ff66;
+  --color-tangerine: #ff8a5b;
+  --color-lilac: #c9a7ff;
+  --color-tomato: #f04424;
+
+  --font-sans: var(--font-rubik), system-ui, sans-serif;
+}
+
+/* --dir flips hard shadows, tilts and nudges in RTL */
+:root {
+  --dir: 1;
+}
+[dir="rtl"] {
+  --dir: -1;
+}
+
+/* Hard black shadows, no blur. Offsets follow reading direction. */
+@utility shadow-brutal-sm {
+  box-shadow: calc(var(--dir) * 3px) 3px 0 0 var(--color-ink);
+}
+@utility shadow-brutal {
+  box-shadow: calc(var(--dir) * 6px) 6px 0 0 var(--color-ink);
+}
+@utility shadow-brutal-lg {
+  box-shadow: calc(var(--dir) * 10px) 10px 0 0 var(--color-ink);
+}
+
+/* Physical press: lifts on hover, sinks into its shadow on click */
+@utility press {
+  box-shadow: calc(var(--dir) * 6px) 6px 0 0 var(--color-ink);
+  transition:
+    transform 120ms ease,
+    box-shadow 120ms ease;
+
+  &:hover {
+    transform: translate(calc(var(--dir) * -2px), -2px);
+    box-shadow: calc(var(--dir) * 9px) 9px 0 0 var(--color-ink);
+  }
+  &:active {
+    transform: translate(calc(var(--dir) * 6px), 6px);
+    box-shadow: 0 0 0 0 var(--color-ink);
+  }
+}
+
+/* Slight tilt that mirrors in RTL */
+@utility tilt-left {
+  rotate: calc(var(--dir) * -2deg);
+}
+@utility tilt-right {
+  rotate: calc(var(--dir) * 1.5deg);
+}
+
+@layer base {
+  html {
+    background: var(--color-cream);
+    color: var(--color-ink);
+  }
+  body {
+    overflow-wrap: anywhere;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+  /* Hebrew has no capitals and suffers from tight tracking */
+  :lang(he) .tracking-tighter,
+  :lang(he) .tracking-tight {
+    letter-spacing: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
