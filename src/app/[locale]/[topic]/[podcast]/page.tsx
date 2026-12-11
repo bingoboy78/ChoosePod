@@ -1,7 +1,9 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
+import { EpisodeList } from "@/components/EpisodeList";
 import { PodcastArtwork } from "@/components/PodcastArtwork";
+import { TrackEpisodesView } from "@/components/TrackEpisodesView";
 import { buttonClasses } from "@/components/ui/button";
 import { Arrow } from "@/components/ui/Arrow";
 import { Loader } from "@/components/ui/Loader";
@@ -12,7 +14,6 @@ import { getTopic } from "@/lib/topics";
 
 type Props = PageProps<"/[locale]/[topic]/[podcast]">;
 
-// Stage 4: podcast header and navigation. The 3 episodes arrive in stage 5.
 export default function PodcastPage({ params, searchParams }: Props) {
   return (
     <div className="py-8 sm:py-12">
@@ -71,6 +72,12 @@ async function PodcastView({ params, searchParams }: Props) {
           </a>
         </div>
       </header>
+
+      {/* The header shows at once; episodes stream in as the feed is read */}
+      <Suspense fallback={<Loader />}>
+        <EpisodeList podcast={podcast} />
+      </Suspense>
+      <TrackEpisodesView podcastId={podcast.id} topic={topic.slug} contentLang={podcast.language} />
     </>
   );
 }

@@ -43,6 +43,20 @@
     "openInApple": "Open in Apple Podcasts",
     "newTab": "opens in a new tab"
   },
+  "episodes": {
+    "latestTitle": "{count, plural, one {The newest episode} other {# newest episodes}}",
+    "latestBadge": "Fresh",
+    "seasonStartTitle": "Start season {season} from the top",
+    "serialStartTitle": "Start from the beginning",
+    "serialBadge": "Serial: listen in order",
+    "minutes": "{count} min",
+    "episodeNo": "Episode {n}",
+    "play": "Play: {title}",
+    "errorTitle": "Couldn't load the episodes",
+    "errorText": "The podcast's feed didn't answer. It's usually temporary.",
+    "retry": "Try again",
+    "retrying": "Loading…"
+  },
   "notFound": {
     "title": "Nothing here",
     "text": "This page doesn't exist or the podcast has left the charts.",

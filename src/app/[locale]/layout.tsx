@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import { Rubik } from "next/font/google";
 import { notFound } from "next/navigation";
@@ -44,6 +46,10 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[locale]"
             {children}
           </main>
         </NextIntlClientProvider>
+        {/* Cookieless page views; reads the URL, so it streams in like the language switcher */}
+        <Suspense fallback={null}>
+          <Analytics />
+        </Suspense>
       </body>
     </html>
   );

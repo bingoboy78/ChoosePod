@@ -43,6 +43,20 @@
     "openInApple": "לפתוח ב-Apple Podcasts",
     "newTab": "נפתח בכרטיסייה חדשה"
   },
+  "episodes": {
+    "latestTitle": "{count, plural, one {הפרק החדש} two {שני הפרקים החדשים} other {# הפרקים החדשים}}",
+    "latestBadge": "טרי",
+    "seasonStartTitle": "עונה {season} מההתחלה",
+    "serialStartTitle": "מתחילים מההתחלה",
+    "serialBadge": "סדרה: להאזין לפי הסדר",
+    "minutes": "{count} דק׳",
+    "episodeNo": "פרק {n}",
+    "play": "האזנה: {title}",
+    "errorTitle": "לא הצלחנו לטעון את הפרקים",
+    "errorText": "הפיד של הפודקאסט לא ענה. בדרך כלל זה זמני.",
+    "retry": "לנסות שוב",
+    "retrying": "טוען…"
+  },
   "notFound": {
     "title": "אין כאן כלום",
     "text": "הדף הזה לא קיים, או שהפודקאסט יצא מהמצעדים.",

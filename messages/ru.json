@@ -43,6 +43,20 @@
     "openInApple": "Открыть в Apple Podcasts",
     "newTab": "откроется в новой вкладке"
   },
+  "episodes": {
+    "latestTitle": "{count, plural, one {Свежий выпуск} few {# свежих выпуска} many {# свежих выпусков} other {# свежих выпуска}}",
+    "latestBadge": "Свежее",
+    "seasonStartTitle": "Сезон {season} с самого начала",
+    "serialStartTitle": "Начните с самого начала",
+    "serialBadge": "Сериал: слушать по порядку",
+    "minutes": "{count} мин",
+    "episodeNo": "Эпизод {n}",
+    "play": "Слушать: {title}",
+    "errorTitle": "Не удалось загрузить выпуски",
+    "errorText": "Лента подкаста не ответила. Обычно это ненадолго.",
+    "retry": "Повторить",
+    "retrying": "Загружаем…"
+  },
   "notFound": {
     "title": "Здесь пусто",
     "text": "Такой страницы нет, или подкаст выпал из чартов.",
