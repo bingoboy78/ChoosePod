@@ -1,6 +1,7 @@
+import { Suspense } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { LanguageSwitcher } from "./LanguageSwitcher";
+import { LanguageSwitcher, LanguageSwitcherFallback } from "./LanguageSwitcher";
 
 export function Header() {
   const t = useTranslations("common");
@@ -17,7 +18,10 @@ export function Header() {
           </span>
           <span dir="ltr">PodcastPulse</span>
         </Link>
-        <LanguageSwitcher />
+        {/* The switcher reads the current URL, which dynamic pages only know at request time */}
+        <Suspense fallback={<LanguageSwitcherFallback />}>
+          <LanguageSwitcher />
+        </Suspense>
       </div>
     </header>
   );

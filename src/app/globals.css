@@ -59,6 +59,21 @@
   rotate: calc(var(--dir) * 1.5deg);
 }
 
+/* Content appears with a short rise when a step loads */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@utility animate-rise {
+  animation: rise 280ms ease-out both;
+}
+
 @layer base {
   html {
     background: var(--color-cream);

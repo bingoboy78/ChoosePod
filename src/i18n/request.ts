@@ -11,6 +11,8 @@ export default getRequestConfig(async ({ locale: override }) => {
 
   return {
     locale,
+    // Dates are shown to the day; a fixed zone keeps server and browser output identical
+    timeZone: "UTC",
     messages: (await import(`../../messages/${locale}.json`)).default,
   };
 });

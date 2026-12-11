@@ -11,6 +11,43 @@
   "header": {
     "language": "Язык интерфейса"
   },
+  "recs": {
+    "contentLangs": "Подкасты на языках",
+    "popular": {
+      "title": "Популярные",
+      "badge": "Вершина чартов",
+      "empty": "На этих языках популярных шоу пока нет."
+    },
+    "emerging": {
+      "title": "Восходящие",
+      "badge": "Стоит открыть сейчас",
+      "empty": "На этих языках молодых шоу пока нет. Попробуйте добавить ещё язык."
+    },
+    "chartRank": "№{rank} в Apple Podcasts · {country}",
+    "country": { "us": "США", "il": "Израиль", "ru": "Россия" },
+    "searchFind": "Найдено поиском",
+    "episodes": "{count, plural, one {# выпуск} few {# выпуска} many {# выпусков} other {# выпуска}}",
+    "lastEpisode": "Новый выпуск {date}",
+    "serial": "Сериал",
+    "explicit": "18+",
+    "viewEpisodes": "Смотреть выпуски",
+    "viewEpisodesOf": "Смотреть выпуски: {title}",
+    "emptyTopic": "В этой теме подкастов нет. Выберите другую!",
+    "changeTopic": "Сменить тему",
+    "dataNote": "Чарты и данные о подкастах: Apple Podcasts. Обновлено {date}."
+  },
+  "podcast": {
+    "navigation": "Навигация по подкасту",
+    "backToPodcasts": "Назад к подкастам",
+    "artworkAlt": "Обложка подкаста {title}",
+    "openInApple": "Открыть в Apple Podcasts",
+    "newTab": "откроется в новой вкладке"
+  },
+  "notFound": {
+    "title": "Здесь пусто",
+    "text": "Такой страницы нет, или подкаст выпал из чартов.",
+    "home": "К темам"
+  },
   "hero": {
     "badge": "Отобрано без лишнего",
     "title1": "Хватит листать.",

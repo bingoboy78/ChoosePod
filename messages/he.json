@@ -11,6 +11,43 @@
   "header": {
     "language": "שפת הממשק"
   },
+  "recs": {
+    "contentLangs": "פודקאסטים בשפות",
+    "popular": {
+      "title": "פופולריים",
+      "badge": "בראש המצעדים",
+      "empty": "עדיין אין תוכניות פופולריות בשפות האלה."
+    },
+    "emerging": {
+      "title": "עולים",
+      "badge": "כדאי לגלות עכשיו",
+      "empty": "עדיין אין תוכניות חדשות בשפות האלה. נסו להוסיף שפה."
+    },
+    "chartRank": "מקום {rank} ב-Apple Podcasts · {country}",
+    "country": { "us": "ארה״ב", "il": "ישראל", "ru": "רוסיה" },
+    "searchFind": "נמצא בחיפוש",
+    "episodes": "{count, plural, one {פרק אחד} two {שני פרקים} other {# פרקים}}",
+    "lastEpisode": "פרק חדש {date}",
+    "serial": "סדרה",
+    "explicit": "18+",
+    "viewEpisodes": "לפרקים",
+    "viewEpisodesOf": "לפרקים של {title}",
+    "emptyTopic": "אין פודקאסטים בנושא הזה. בחרו נושא אחר!",
+    "changeTopic": "החלפת נושא",
+    "dataNote": "מצעדים ונתוני פודקאסטים: Apple Podcasts. עודכן {date}."
+  },
+  "podcast": {
+    "navigation": "ניווט בפודקאסט",
+    "backToPodcasts": "חזרה לפודקאסטים",
+    "artworkAlt": "עטיפת הפודקאסט {title}",
+    "openInApple": "לפתוח ב-Apple Podcasts",
+    "newTab": "נפתח בכרטיסייה חדשה"
+  },
+  "notFound": {
+    "title": "אין כאן כלום",
+    "text": "הדף הזה לא קיים, או שהפודקאסט יצא מהמצעדים.",
+    "home": "חזרה לנושאים"
+  },
   "hero": {
     "badge": "נבחר בלי רעש",
     "title1": "די לגלול.",

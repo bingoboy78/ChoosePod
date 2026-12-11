@@ -11,6 +11,43 @@
   "header": {
     "language": "Interface language"
   },
+  "recs": {
+    "contentLangs": "Podcasts in",
+    "popular": {
+      "title": "Popular",
+      "badge": "Top of the charts",
+      "empty": "No popular shows in these languages yet."
+    },
+    "emerging": {
+      "title": "Rising",
+      "badge": "Worth catching early",
+      "empty": "No young shows in these languages yet. Try adding another language."
+    },
+    "chartRank": "#{rank} in Apple Podcasts · {country}",
+    "country": { "us": "USA", "il": "Israel", "ru": "Russia" },
+    "searchFind": "Found by search",
+    "episodes": "{count, plural, one {# episode} other {# episodes}}",
+    "lastEpisode": "New episode {date}",
+    "serial": "Serial",
+    "explicit": "18+",
+    "viewEpisodes": "View episodes",
+    "viewEpisodesOf": "View episodes of {title}",
+    "emptyTopic": "No podcasts in this topic yet. Pick another one!",
+    "changeTopic": "Change topic",
+    "dataNote": "Charts and podcast data: Apple Podcasts. Updated {date}."
+  },
+  "podcast": {
+    "navigation": "Podcast navigation",
+    "backToPodcasts": "Back to podcasts",
+    "artworkAlt": "Cover of {title}",
+    "openInApple": "Open in Apple Podcasts",
+    "newTab": "opens in a new tab"
+  },
+  "notFound": {
+    "title": "Nothing here",
+    "text": "This page doesn't exist or the podcast has left the charts.",
+    "home": "Back to topics"
+  },
   "hero": {
     "badge": "Curated, no fluff",
     "title1": "Stop scrolling.",

@@ -7,12 +7,26 @@ import { routing, type Locale } from "@/i18n/routing";
 
 const LABELS: Record<Locale, string> = { en: "EN", he: "עברית", ru: "РУС" };
 
+// Same look, no URL access: shown while the real switcher streams in on fully dynamic pages
+export function LanguageSwitcherFallback() {
+  return <SwitcherButtons pending={false} onPick={null} />;
+}
+
 export function LanguageSwitcher() {
-  const t = useTranslations("header");
-  const current = useLocale();
   const pathname = usePathname();
   const router = useRouter();
   const [pending, startTransition] = useTransition();
+  return (
+    <SwitcherButtons
+      pending={pending}
+      onPick={(locale) => startTransition(() => router.replace(pathname, { locale }))}
+    />
+  );
+}
+
+function SwitcherButtons({ pending, onPick }: { pending: boolean; onPick: ((l: Locale) => void) | null }) {
+  const t = useTranslations("header");
+  const current = useLocale();
 
   return (
     <div
@@ -29,8 +43,8 @@ export function LanguageSwitcher() {
             type="button"
             lang={locale}
             aria-pressed={active}
-            disabled={pending}
-            onClick={() => startTransition(() => router.replace(pathname, { locale }))}
+            disabled={pending || !onPick}
+            onClick={() => onPick?.(locale)}
             className={`min-h-10 min-w-11 cursor-pointer px-2.5 text-sm font-black ${
               i > 0 ? "border-s-[3px] border-ink" : ""
             } ${active ? "bg-ink text-white" : "hover:bg-sun"}`}
