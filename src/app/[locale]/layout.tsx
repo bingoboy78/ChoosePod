@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { Analytics } from "@vercel/analytics/next";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Rubik } from "next/font/google";
 import { notFound } from "next/navigation";
 import { locale as rootLocale } from "next/root-params";
@@ -42,8 +42,12 @@ export async function generateMetadata(): Promise<Metadata> {
       description: t("description"),
     },
     twitter: { card: "summary_large_image" },
+    // iPhone home screen: full screen, short name under the icon
+    appleWebApp: { capable: true, title: "PodcastPulse", statusBarStyle: "default" },
   };
 }
+
+export const viewport: Viewport = { themeColor: "#f5f1e8" };
 
 export default async function LocaleLayout({ children }: LayoutProps<"/[locale]">) {
   const locale = await rootLocale();

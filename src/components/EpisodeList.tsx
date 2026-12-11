@@ -85,7 +85,9 @@ export async function EpisodeList({ podcast }: { podcast: CatalogPodcast }) {
                       {ep.description}
                     </p>
                   )}
-                  {ep.audioUrl && <EpisodePlayer src={ep.audioUrl} label={t("play", { title: ep.title })} />}
+                  {ep.audioUrl && (
+                    <EpisodePlayer src={ep.audioUrl} title={ep.title} podcast={podcast.title} artwork={podcast.artworkUrl} />
+                  )}
                 </div>
               </article>
             </li>
