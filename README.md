@@ -2,6 +2,8 @@
 
 App to choose a podcast quickly. **Stop scrolling, start listening.**
 
+**Live:** https://choose-pod.vercel.app
+
 Pick a topic and get 5 shows everyone listens to plus 5 rising ones worth catching early, in English, Hebrew or Russian. Then just the 3 episodes to start with.
 
 ## What makes it different
