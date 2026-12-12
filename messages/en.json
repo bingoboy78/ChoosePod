@@ -60,6 +60,14 @@
     "retry": "Try again",
     "retrying": "Loading…"
   },
+  "lucky": {
+    "title": "Listen right now",
+    "badge": "Random pick",
+    "serialBadge": "Random pick · from episode 1",
+    "another": "Another one",
+    "shuffling": "Shuffling…",
+    "morePodcast": "More from this podcast"
+  },
   "notFound": {
     "title": "Nothing here",
     "text": "This page doesn't exist or the podcast has left the charts.",

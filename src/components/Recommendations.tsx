@@ -4,7 +4,9 @@ import { Link } from "@/i18n/navigation";
 import { catalogGeneratedAt, getTopicCatalog } from "@/lib/catalog/read";
 import { CONTENT_LANGS_COOKIE, interleave, parseContentLangs } from "@/lib/catalog/select";
 import type { ContentLang } from "@/lib/catalog/types";
+import { Suspense } from "react";
 import { ContentLangPicker } from "./ContentLangPicker";
+import { LuckyEpisode, LuckyEpisodeSkeleton } from "./LuckyEpisode";
 import { PodcastSection } from "./PodcastSection";
 import { buttonClasses } from "./ui/button";
 
@@ -35,6 +37,13 @@ export async function Recommendations({ topic, langsParam }: RecommendationsProp
 
   return (
     <div className="mt-10 flex flex-col gap-14">
+      {/* First thing on the page: something to press play on right away */}
+      {popular.length + emerging.length > 0 && (
+        <Suspense fallback={<LuckyEpisodeSkeleton />}>
+          <LuckyEpisode podcasts={[...popular, ...emerging]} topic={topic} langsQuery={langsQuery} />
+        </Suspense>
+      )}
+
       <ContentLangPicker selected={langs} />
 
       {popular.length + emerging.length === 0 ? (
