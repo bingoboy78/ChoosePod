@@ -1,13 +1,15 @@
 // Builds data/catalog.json: for every topic x content language, up to 5 popular and 5 emerging podcasts.
 //
-//   npm run catalog              fresh data (about 5-7 minutes: Apple allows ~20 calls a minute)
+//   npm run catalog              fresh data (about 18-20 minutes for 39 topics: Apple allows ~20 calls a minute)
 //   npm run catalog -- --cache   reuse Apple responses from .cache/apple while developing
+//   ... --topics spike/x.ts --out spike/x.json   another topic list, for data spikes
 //
 // Sources: Apple genre charts per country (us / il / ru), Apple Lookup and Search, and the head of
 // each show's RSS feed (language tag, serial flag, description). No API keys.
 
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 import { AppleClient, type AppleShow } from "../src/lib/catalog/apple.ts";
 import { fetchFeedHead, type FeedHead } from "../src/lib/catalog/feed.ts";
 import {
@@ -38,6 +40,17 @@ const FEED_BATCH = 8;
 
 const root = path.resolve(import.meta.dirname, "..");
 const useCache = process.argv.includes("--cache");
+
+// Optional, for data spikes: --topics <module exporting TOPICS> --out <file>
+function argValue(name: string): string | undefined {
+  const i = process.argv.indexOf(name);
+  return i > 0 ? process.argv[i + 1] : undefined;
+}
+const topicsArg = argValue("--topics");
+const TOPICS_IN_USE: Topic[] = topicsArg
+  ? (await import(pathToFileURL(path.resolve(topicsArg)).href)).TOPICS
+  : TOPICS;
+const outFile = path.resolve(argValue("--out") ?? path.join(root, "data", "catalog.json"));
 const apple = new AppleClient({ cacheDir: useCache ? path.join(root, ".cache", "apple") : undefined });
 const now = new Date();
 
@@ -58,7 +71,7 @@ interface Checked extends Candidate {
 
 async function main() {
   const catalog: Catalog = { generatedAt: now.toISOString(), topics: {} };
-  for (const t of TOPICS) catalog.topics[t.slug] = {} as Record<ContentLang, TopicCatalog>;
+  for (const t of TOPICS_IN_USE) catalog.topics[t.slug] = {} as Record<ContentLang, TopicCatalog>;
 
   for (const lang of CONTENT_LANGS) {
     const country = COUNTRY[lang];
@@ -66,7 +79,7 @@ async function main() {
 
     // 1. Charts of every genre the topics use
     const charts = new Map<string, { ranks: Map<string, number>; summaries: Map<string, string> }>();
-    for (const topic of TOPICS) {
+    for (const topic of TOPICS_IN_USE) {
       const lists = [];
       const summaries = new Map<string, string>();
       for (const genre of topic.appleGenres) {
@@ -82,7 +95,7 @@ async function main() {
     const shows = await apple.lookup(allIds, country);
 
     // 3. Per topic: search top-up, then language and liveness checks
-    for (const topic of TOPICS) {
+    for (const topic of TOPICS_IN_USE) {
       const chart = charts.get(topic.slug)!;
       const searchFinds = topic.searchTerms ? await apple.search(topic.searchTerms[lang], country) : [];
       const result = await selectForTopic(topic, lang, chart, shows, searchFinds);
@@ -93,7 +106,7 @@ async function main() {
     }
   }
 
-  const out = path.join(root, "data", "catalog.json");
+  const out = outFile;
   await mkdir(path.dirname(out), { recursive: true });
   await writeFile(out, JSON.stringify(catalog, null, 2) + "\n");
   console.log(`\nWrote ${path.relative(root, out)}`);

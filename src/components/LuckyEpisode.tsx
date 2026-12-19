@@ -13,20 +13,22 @@ import { Badge } from "./ui/Badge";
 const MAX_TRIES = 3;
 
 interface Props {
-  /** The podcasts the topic page shows, in the chosen languages */
-  podcasts: CatalogPodcast[];
-  topic: string;
+  /** The podcasts on screen, each with its topic (the home screen mixes the visitor's topics) */
+  candidates: { podcast: CatalogPodcast; topic: string }[];
   langsQuery: string;
+  /** Show the topic's name: useful when the candidates come from several topics */
+  showTopic?: boolean;
 }
 
 /** "Listen right now": one random episode at the top of a topic, ready to play. */
-export async function LuckyEpisode({ podcasts, topic, langsQuery }: Props) {
+export async function LuckyEpisode({ candidates, langsQuery, showTopic = false }: Props) {
   await connection(); // a new pick on every visit, never baked into the prerender
   const t = await getTranslations("lucky");
   const te = await getTranslations("episodes");
+  const tt = await getTranslations("topics");
   const format = await getFormatter();
 
-  for (const podcast of shuffle(podcasts).slice(0, MAX_TRIES)) {
+  for (const { podcast, topic } of shuffle(candidates).slice(0, MAX_TRIES)) {
     let episode;
     try {
       episode = chooseEpisode(await getEpisodePick(podcast.feedUrl, podcast.serial));
@@ -52,6 +54,7 @@ export async function LuckyEpisode({ podcasts, topic, langsQuery }: Props) {
             <div className="min-w-0">
               <p className="text-sm font-black uppercase tracking-tight" dir="auto">
                 {podcast.title}
+                {showTopic && <span className="font-bold normal-case"> · {tt(`items.${topic}.name`)}</span>}
               </p>
               <h3 className="mt-1 text-xl font-black leading-tight sm:text-2xl" dir="auto">
                 {episode.title}

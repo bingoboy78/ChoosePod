@@ -3,11 +3,8 @@
 import { useTranslations } from "next-intl";
 import { useTransition } from "react";
 import { usePathname, useRouter } from "@/i18n/navigation";
-import { CONTENT_LANGS_COOKIE } from "@/lib/catalog/select";
+import { CONTENT_LANG_NATIVE as NATIVE, CONTENT_LANGS_COOKIE } from "@/lib/catalog/select";
 import { CONTENT_LANGS, type ContentLang } from "@/lib/catalog/types";
-
-// Native names: a Hebrew speaker looks for "עברית", not for its translation
-const NATIVE: Record<ContentLang, string> = { en: "English", he: "עברית", ru: "Русский" };
 
 // Remembered for a year so the next visit opens with the same languages
 function rememberContentLangs(value: string) {

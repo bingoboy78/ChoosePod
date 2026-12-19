@@ -4,6 +4,9 @@ import { CONTENT_LANGS, type CatalogPodcast, type ContentLang } from "./types.ts
 
 export const CONTENT_LANGS_COOKIE = "content-langs";
 
+// Native names: a Hebrew speaker looks for "עברית", not for its translation
+export const CONTENT_LANG_NATIVE: Record<ContentLang, string> = { en: "English", he: "עברית", ru: "Русский" };
+
 /** "en,he" → ["en","he"]; unknown codes dropped, order kept as in CONTENT_LANGS. */
 export function parseContentLangs(raw: string | string[] | undefined | null): ContentLang[] {
   const value = Array.isArray(raw) ? raw.join(",") : (raw ?? "");

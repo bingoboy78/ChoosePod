@@ -13,10 +13,10 @@ permissions:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 60 # 39 topics x 3 languages at ~20 Apple calls a minute: about 18-20 minutes
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 24
           cache: npm
@@ -33,4 +33,6 @@ jobs:
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           git add data/catalog.json
           git commit -m "Refresh podcast catalog"
+          # The run takes a while: someone may have pushed meanwhile
+          git pull --rebase
           git push

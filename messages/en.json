@@ -33,7 +33,7 @@
     "viewEpisodes": "View episodes",
     "viewEpisodesOf": "View episodes of {title}",
     "emptyTopic": "No podcasts in this topic yet. Pick another one!",
-    "changeTopic": "Change topic",
+    "changeTopic": "My topics",
     "dataNote": "Charts and podcast data: Apple Podcasts. Updated {date}."
   },
   "podcast": {
@@ -68,6 +68,22 @@
     "shuffling": "Shuffling…",
     "morePodcast": "More from this podcast"
   },
+  "choose": {
+    "title": "Your topics",
+    "langsTitle": "Podcasts in",
+    "topicsTitle": "Pick up to 5 topics",
+    "topicsHint": "Your home screen will show just these. You can change them any time.",
+    "counter": "{count} of {max} picked",
+    "limit": "That's 5: remove one to pick another",
+    "none": "Pick at least one",
+    "done": "Done",
+    "saving": "Saving…",
+    "cancel": "Cancel"
+  },
+  "home": {
+    "myTopics": "My topics",
+    "edit": "Edit topics"
+  },
   "notFound": {
     "title": "Nothing here",
     "text": "This page doesn't exist or the podcast has left the charts.",
@@ -77,22 +93,62 @@
     "badge": "Curated, no fluff",
     "title1": "Stop scrolling.",
     "title2": "Start listening.",
-    "subtitle": "Pick a topic and get 5 shows everyone listens to plus 5 rising ones worth catching early. Then just the 3 episodes to start with."
+    "subtitle": "Pick up to 5 topics. Each one gives you 5 shows everyone listens to plus 5 rising ones, then just the 3 episodes to start with."
   },
   "topics": {
-    "heading": "Pick a topic",
+    "heading": "My topics",
     "open": "Open topic: {name}",
-    "changeTopic": "Change topic",
+    "changeTopic": "My topics",
     "items": {
       "true-crime": { "name": "True Crime", "description": "Real cases, investigations and courtroom drama" },
-      "self-growth": { "name": "Self Growth", "description": "Habits, mindset and a better everyday" },
-      "tech-ai": { "name": "Tech & AI", "description": "Gadgets, startups and artificial intelligence" },
+      "documentary": { "name": "Documentary", "description": "Deep-dive stories told like a film" },
       "money": { "name": "Money & Investing", "description": "Markets, savings and smarter money" },
-      "wellness": { "name": "Wellness", "description": "Body, sleep, nutrition and mental health" },
-      "history": { "name": "History", "description": "Empires, wars and the people behind them" },
+      "business": { "name": "Business", "description": "Companies, deals and how markets work" },
+      "entrepreneurship": { "name": "Entrepreneurship", "description": "Founders, startups and building something of your own" },
+      "careers": { "name": "Careers", "description": "Jobs, interviews and growing at work" },
+      "marketing": { "name": "Marketing", "description": "Brands, ads and getting noticed" },
+      "tech-ai": { "name": "Tech & AI", "description": "Gadgets, software and artificial intelligence" },
       "science": { "name": "Science", "description": "Space, brain and evolution, explained" },
+      "nature": { "name": "Nature", "description": "Animals, plants and the living planet" },
+      "psychology": { "name": "Psychology", "description": "Why people think and act the way they do" },
+      "wellness": { "name": "Wellness", "description": "Body, sleep and feeling good every day" },
+      "mental-health": { "name": "Mental Health", "description": "Anxiety, stress and taking care of your mind" },
+      "fitness": { "name": "Fitness", "description": "Training, running and staying in shape" },
+      "nutrition": { "name": "Nutrition", "description": "What to eat and why it matters" },
+      "medicine": { "name": "Medicine", "description": "Doctors on health, illness and treatment" },
+      "self-growth": { "name": "Self Growth", "description": "Habits, mindset and a better everyday" },
+      "relationships": { "name": "Relationships", "description": "Love, dating and living together" },
+      "parenting": { "name": "Parenting", "description": "Raising kids without losing your mind" },
+      "kids": { "name": "For Kids", "description": "Stories and science for young listeners" },
+      "history": { "name": "History", "description": "Empires, wars and the people behind them" },
+      "books": { "name": "Books", "description": "Authors, reviews and what to read next" },
+      "film-tv": { "name": "Film & TV", "description": "Movies, series and what to watch" },
+      "music": { "name": "Music", "description": "Artists, albums and the stories behind songs" },
+      "arts": { "name": "Arts & Design", "description": "Art, design and creative work" },
+      "food": { "name": "Food", "description": "Cooking, restaurants and food culture" },
+      "fashion-beauty": { "name": "Fashion & Beauty", "description": "Style, skincare and trends" },
+      "philosophy": { "name": "Philosophy", "description": "Big questions, clear thinking" },
+      "spirituality": { "name": "Spirituality", "description": "Faith, meditation and meaning" },
+      "judaism": { "name": "Judaism", "description": "Torah, tradition and Jewish life" },
+      "travel": { "name": "Travel", "description": "Places, trips and other ways to live" },
+      "society": { "name": "Society & Culture", "description": "People, ideas and how we live" },
+      "news": { "name": "News", "description": "What happened today, briefly" },
+      "politics": { "name": "Politics", "description": "Elections, power and debates" },
       "comedy": { "name": "Comedy", "description": "Laughs for the commute" },
-      "society": { "name": "Society & Culture", "description": "People, ideas and how we live" }
+      "sports": { "name": "Sports", "description": "Games, players and fan talk" },
+      "games": { "name": "Games", "description": "Video games, board games and play" },
+      "languages": { "name": "Languages", "description": "Learn a language by ear" },
+      "cars": { "name": "Cars & Motors", "description": "Cars, bikes and off-road" }
+    },
+    "groups": {
+      "stories": "Stories",
+      "money": "Money & work",
+      "science": "Science & tech",
+      "health": "Health & self",
+      "family": "Family & love",
+      "culture": "Culture",
+      "news": "News",
+      "fun": "Fun & hobbies"
     }
   }
 }

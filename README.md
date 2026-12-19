@@ -33,7 +33,7 @@ Next.js 16 (App Router, Cache Components) · TypeScript · Tailwind CSS 4 · nex
 npm install
 npm run dev        # http://localhost:3000
 npm test           # unit tests
-npm run catalog    # rebuild data/catalog.json (about 5–7 minutes)
+npm run catalog    # rebuild data/catalog.json (about 18–20 minutes)
 ```
 
 ## Deploy

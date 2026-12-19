@@ -1,9 +1,8 @@
-import { cookies } from "next/headers";
-import { getFormatter, getLocale, getTranslations } from "next-intl/server";
+import { getFormatter, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { catalogGeneratedAt, getTopicCatalog } from "@/lib/catalog/read";
-import { CONTENT_LANGS_COOKIE, interleave, parseContentLangs } from "@/lib/catalog/select";
-import type { ContentLang } from "@/lib/catalog/types";
+import { interleave } from "@/lib/catalog/select";
+import { getContentLangs } from "@/lib/visitor";
 import { Suspense } from "react";
 import { ContentLangPicker } from "./ContentLangPicker";
 import { LuckyEpisode, LuckyEpisodeSkeleton } from "./LuckyEpisode";
@@ -15,17 +14,8 @@ interface RecommendationsProps {
   langsParam: string | string[] | undefined;
 }
 
-/** URL ?langs= first, then the remembered choice, then the interface language. */
-async function resolveContentLangs(langsParam: RecommendationsProps["langsParam"]): Promise<ContentLang[]> {
-  const fromUrl = parseContentLangs(langsParam);
-  if (fromUrl.length) return fromUrl;
-  const fromCookie = parseContentLangs((await cookies()).get(CONTENT_LANGS_COOKIE)?.value);
-  if (fromCookie.length) return fromCookie;
-  return [(await getLocale()) as ContentLang];
-}
-
 export async function Recommendations({ topic, langsParam }: RecommendationsProps) {
-  const langs = await resolveContentLangs(langsParam);
+  const langs = await getContentLangs(langsParam);
   const t = await getTranslations("recs");
   const format = await getFormatter();
 
@@ -40,7 +30,7 @@ export async function Recommendations({ topic, langsParam }: RecommendationsProp
       {/* First thing on the page: something to press play on right away */}
       {popular.length + emerging.length > 0 && (
         <Suspense fallback={<LuckyEpisodeSkeleton />}>
-          <LuckyEpisode podcasts={[...popular, ...emerging]} topic={topic} langsQuery={langsQuery} />
+          <LuckyEpisode candidates={[...popular, ...emerging].map((podcast) => ({ podcast, topic }))} langsQuery={langsQuery} />
         </Suspense>
       )}
 

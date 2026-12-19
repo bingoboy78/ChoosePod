@@ -45,3 +45,7 @@ spike/.cache/
 
 # catalog builder HTTP cache
 .cache/
+
+# Raw spike output: re-creatable, goes stale in a day
+spike/catalog-wide.json
+spike/catalog-wide.log
