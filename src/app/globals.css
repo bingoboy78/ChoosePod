@@ -18,6 +18,8 @@
 /* --dir flips hard shadows, tilts and nudges in RTL */
 :root {
   --dir: 1;
+  /* Room other sticky bars leave for the mini player, which keeps this up to date */
+  --player-height: 0px;
 }
 [dir="rtl"] {
   --dir: -1;
@@ -48,6 +50,34 @@
   &:active {
     transform: translate(calc(var(--dir) * 6px), 6px);
     box-shadow: 0 0 0 0 var(--color-ink);
+  }
+}
+
+/* The player's timeline: a hard-edged bar with a square handle */
+.seek {
+  appearance: none;
+  height: 1.75rem; /* tall enough for a finger; the visible bar is thinner */
+  cursor: pointer;
+  background: linear-gradient(to right, var(--color-tomato) var(--played), #fff var(--played)) center / 100% 8px no-repeat;
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.5;
+  }
+  &::-webkit-slider-thumb {
+    appearance: none;
+    width: 14px;
+    height: 20px;
+    border: 3px solid var(--color-ink);
+    background: var(--color-sun);
+  }
+  &::-moz-range-thumb {
+    box-sizing: border-box;
+    width: 14px;
+    height: 20px;
+    border: 3px solid var(--color-ink);
+    border-radius: 0;
+    background: var(--color-sun);
   }
 }
 
@@ -85,6 +115,11 @@
   :focus-visible {
     outline: 3px solid var(--color-ink);
     outline-offset: 3px;
+  }
+  /* On the black player a black ring would be invisible */
+  [data-mini-player] :focus-visible {
+    outline-color: var(--color-sun);
+    outline-offset: 1px;
   }
   /* Hebrew has no capitals and suffers from tight tracking */
   :lang(he) .tracking-tighter,

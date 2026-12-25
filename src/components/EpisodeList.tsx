@@ -6,7 +6,7 @@ import { EpisodePlayer } from "./EpisodePlayer";
 import { RetryButton } from "./RetryButton";
 import { Badge } from "./ui/Badge";
 
-export async function EpisodeList({ podcast }: { podcast: CatalogPodcast }) {
+export async function EpisodeList({ podcast, topic }: { podcast: CatalogPodcast; topic: string }) {
   const t = await getTranslations("episodes");
   const format = await getFormatter();
 
@@ -86,7 +86,15 @@ export async function EpisodeList({ podcast }: { podcast: CatalogPodcast }) {
                     </p>
                   )}
                   {ep.audioUrl && (
-                    <EpisodePlayer src={ep.audioUrl} title={ep.title} podcast={podcast.title} artwork={podcast.artworkUrl} />
+                    <EpisodePlayer
+                      track={{
+                        src: ep.audioUrl,
+                        title: ep.title,
+                        podcast: podcast.title,
+                        artwork: podcast.artworkUrl,
+                        href: `/${topic}/${podcast.id}`,
+                      }}
+                    />
                   )}
                 </div>
               </article>

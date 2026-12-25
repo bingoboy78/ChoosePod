@@ -52,6 +52,8 @@
     "episodeNo": "פרק {n}",
     "play": "האזנה: {title}",
     "pause": "השהיה: {title}",
+    "playShort": "האזנה",
+    "pauseShort": "השהיה",
     "back": "{seconds} שניות אחורה",
     "forward": "{seconds} שניות קדימה",
     "resumeAt": "ימשיך מ־<clock>{time}</clock>",
@@ -82,6 +84,16 @@
   "home": {
     "myTopics": "הנושאים שלי",
     "edit": "עריכת נושאים"
+  },
+  "player": {
+    "label": "נגן",
+    "position": "מיקום בפרק",
+    "more": "הצגת כל כפתורי הנגן",
+    "less": "הסתרת כפתורי הנגן",
+    "speed": "מהירות {rate}×, שינוי",
+    "toPodcast": "לפודקאסט",
+    "close": "סגירת הנגן",
+    "failed": "לא הצלחנו לנגן את הפרק. נסו שוב."
   },
   "notFound": {
     "title": "אין כאן כלום",

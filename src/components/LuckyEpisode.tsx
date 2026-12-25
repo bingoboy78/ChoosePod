@@ -64,11 +64,13 @@ export async function LuckyEpisode({ candidates, langsQuery, showTopic = false }
 
         <div className="border-[3px] border-ink bg-white p-3 sm:p-4">
           <EpisodePlayer
-            key={episode.audioUrl} // a new pick starts folded and paused
-            src={episode.audioUrl}
-            title={episode.title}
-            podcast={podcast.title}
-            artwork={podcast.artworkUrl}
+            track={{
+              src: episode.audioUrl,
+              title: episode.title,
+              podcast: podcast.title,
+              artwork: podcast.artworkUrl,
+              href: `/${topic}/${podcast.id}`,
+            }}
             summary={
               <div className="flex items-center gap-3 sm:gap-4">
                 <PodcastArtwork src={podcast.artworkUrl} size={80} />
@@ -89,7 +91,7 @@ export async function LuckyEpisode({ candidates, langsQuery, showTopic = false }
             }
             details={
               episode.description && (
-                <p className="mb-3 line-clamp-3 leading-snug" dir="auto">
+                <p className="line-clamp-3 leading-snug" dir="auto">
                   {episode.description}
                 </p>
               )

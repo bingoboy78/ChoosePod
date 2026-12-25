@@ -115,7 +115,7 @@ export function TopicPicker({ initialTopics, initialLangs, editing = false }: Pr
       </fieldset>
 
       {/* Always in reach on a phone: how many are picked, and Done */}
-      <div className="sticky bottom-0 z-10 -mx-4 border-t-4 border-ink bg-cream px-4 py-4 sm:-mx-6 sm:px-6">
+      <div className="sticky bottom-[var(--player-height)] z-10 -mx-4 border-t-4 border-ink bg-cream px-4 py-4 sm:-mx-6 sm:px-6">
         <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
           <p aria-live="polite" className="me-auto font-black">
             <span className="text-lg">{t("counter", { count: topics.length, max: MAX_TOPICS })}</span>

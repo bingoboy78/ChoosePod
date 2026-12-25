@@ -7,6 +7,7 @@ import { locale as rootLocale } from "next/root-params";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { Header } from "@/components/Header";
+import { MiniPlayer } from "@/components/MiniPlayer";
 import { dirOf, routing } from "@/i18n/routing";
 import { languageAlternates, siteUrl } from "@/lib/site";
 import "../globals.css";
@@ -56,7 +57,7 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[locale]"
 
   return (
     <html lang={locale} dir={dirOf(locale)} className={`${rubik.variable} antialiased`}>
-      <body className="min-h-dvh font-sans">
+      <body className="flex min-h-dvh flex-col font-sans">
         <NextIntlClientProvider>
           <a
             href="#main"
@@ -65,9 +66,10 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[locale]"
             {t("skipToContent")}
           </a>
           <Header />
-          <main id="main" className="mx-auto max-w-6xl px-4 sm:px-6">
+          <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 sm:px-6">
             {children}
           </main>
+          <MiniPlayer />
         </NextIntlClientProvider>
         {/* Cookieless page views; reads the URL, so it streams in like the language switcher */}
         <Suspense fallback={null}>

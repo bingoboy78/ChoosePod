@@ -90,7 +90,7 @@ async function PodcastView({ params, searchParams }: Props) {
 
       {/* The header shows at once; episodes stream in as the feed is read */}
       <Suspense fallback={<Loader />}>
-        <EpisodeList podcast={podcast} />
+        <EpisodeList podcast={podcast} topic={topic.slug} />
       </Suspense>
       <TrackEpisodesView podcastId={podcast.id} topic={topic.slug} contentLang={podcast.language} />
     </>
