@@ -163,7 +163,10 @@ async function selectForTopic(
 
 function toPodcast(r: Ranked<Checked>, lang: ContentLang, status: PopularityStatus, country: string): CatalogPodcast {
   const { show, summary, head } = r.item;
-  const dates = [show.lastEpisodeAt, head?.newestEpisodeAt].filter((d): d is string => !!d).sort();
+  // Apple also reports episodes that are not out yet (early access for subscribers): skip those
+  const dates = [show.lastEpisodeAt, head?.newestEpisodeAt]
+    .filter((d): d is string => !!d && Date.parse(d) <= Date.now())
+    .sort();
   return {
     id: show.id,
     title: show.title,

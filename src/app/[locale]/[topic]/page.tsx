@@ -8,6 +8,7 @@ import { buttonClasses } from "@/components/ui/button";
 import { Arrow } from "@/components/ui/Arrow";
 import { Loader } from "@/components/ui/Loader";
 import { Link } from "@/i18n/navigation";
+import { softHyphens } from "@/lib/hyphens";
 import { getTopic, TOPIC_BG, TOPICS } from "@/lib/topics";
 
 type Props = PageProps<"/[locale]/[topic]">;
@@ -32,7 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function TopicPage({ params, searchParams }: Props) {
   const t = await getTranslations("topics");
   return (
-    <div className="py-8 sm:py-12">
+    <div className="py-5 sm:py-10">
       <Link href="/" className={buttonClasses("secondary")}>
         <Arrow back className="size-5" />
         {t("changeTopic")}
@@ -54,14 +55,12 @@ async function TopicHeader({ params }: Pick<Props, "params">) {
   const t = await getTranslations("topics");
 
   return (
-    <header className={`shadow-brutal-lg animate-rise mt-8 border-4 border-ink p-6 sm:p-10 ${TOPIC_BG[topic.color]}`}>
-      <span aria-hidden="true" className="text-5xl">
-        {topic.emoji}
-      </span>
-      <h1 className="mt-3 text-[clamp(2.2rem,8vw,4.5rem)] font-black uppercase leading-none tracking-tighter">
-        {t(`items.${topic.slug}.name`)}
+    <header className={`animate-rise mt-5 border-4 border-ink p-4 sm:mt-8 sm:p-8 ${TOPIC_BG[topic.color]}`}>
+      <h1 className="text-[clamp(1.6rem,7vw,4rem)] font-black uppercase leading-none tracking-tighter">
+        <span aria-hidden="true">{topic.emoji} </span>
+        {softHyphens(t(`items.${topic.slug}.name`))}
       </h1>
-      <p className="mt-3 text-lg font-medium sm:text-xl">{t(`items.${topic.slug}.description`)}</p>
+      <p className="mt-2 text-base font-medium sm:text-xl">{t(`items.${topic.slug}.description`)}</p>
     </header>
   );
 }
@@ -73,5 +72,5 @@ async function TopicRecommendations({ params, searchParams }: Pick<Props, "param
 }
 
 function TopicHeaderSkeleton() {
-  return <div aria-hidden="true" className="shadow-brutal-lg mt-8 h-56 border-4 border-ink bg-white sm:h-64" />;
+  return <div aria-hidden="true" className="mt-5 h-24 border-4 border-ink bg-white sm:mt-8 sm:h-44" />;
 }

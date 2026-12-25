@@ -8,7 +8,9 @@ import { buttonClasses } from "@/components/ui/button";
 import { Loader } from "@/components/ui/Loader";
 import { Link } from "@/i18n/navigation";
 import { getTopicCatalog } from "@/lib/catalog/read";
+import { interleave } from "@/lib/catalog/select";
 import { getTopic, type Topic } from "@/lib/topics";
+import type { ContentLang } from "@/lib/catalog/types";
 import { getContentLangs, getMyTopics } from "@/lib/visitor";
 
 // The choice lives in this device's cookies, so everything below the fold-free shell streams in.
@@ -18,6 +20,13 @@ export default function HomePage() {
       <Home />
     </Suspense>
   );
+}
+
+/** Covers for a topic tile: its popular shows in the chosen languages, topped up with rising ones */
+function coversOf(slug: string, langs: ContentLang[]): string[] {
+  const groups = langs.map((lang) => getTopicCatalog(slug, lang));
+  const shows = [...interleave(groups.map((g) => g.popular)), ...interleave(groups.map((g) => g.emerging))];
+  return [...new Set(shows.map((p) => p.artworkUrl).filter(Boolean))].slice(0, 5);
 }
 
 async function Home() {
@@ -43,7 +52,7 @@ async function Home() {
   );
 
   return (
-    <div className="flex flex-col gap-12 pb-20 pt-8 sm:pt-12">
+    <div className="flex flex-col gap-8 pb-20 pt-5 sm:gap-12 sm:pt-10">
       {candidates.length > 0 && (
         <Suspense fallback={<LuckyEpisodeSkeleton />}>
           <LuckyEpisode candidates={candidates} langsQuery={langs.join(",")} showTopic />
@@ -51,19 +60,19 @@ async function Home() {
       )}
 
       <section aria-labelledby="my-topics-title">
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-          <h1 id="my-topics-title" className="text-3xl font-black uppercase tracking-tight sm:text-4xl">
+        <div className="mb-4 flex items-center justify-between gap-3 sm:mb-8">
+          <h1 id="my-topics-title" className="text-2xl font-black uppercase tracking-tight sm:text-4xl">
             {t("myTopics")}
           </h1>
-          <Link href="/choose" className={buttonClasses("secondary")}>
+          <Link href="/choose" aria-label={t("edit")} className={buttonClasses("secondary", "shrink-0 max-sm:px-3")}>
             <span aria-hidden="true">✎</span>
-            {t("edit")}
+            <span className="max-sm:hidden">{t("edit")}</span>
           </Link>
         </div>
-        <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-3">
           {topics.map((topic) => (
-            <li key={topic.slug} className="sm:max-lg:even:mt-6 lg:[&:nth-child(3n+2)]:mt-6">
-              <TopicCard topic={topic} />
+            <li key={topic.slug} className="max-lg:last:odd:col-span-2">
+              <TopicCard topic={topic} covers={coversOf(topic.slug, langs)} />
             </li>
           ))}
         </ul>

@@ -16,10 +16,12 @@ export function ShuffleButton() {
       disabled={pending}
       aria-busy={pending}
       onClick={() => startTransition(() => router.refresh())}
-      className={buttonClasses("secondary", "disabled:opacity-60")}
+      className={buttonClasses("secondary", "shrink-0 max-sm:px-3 disabled:opacity-60")}
     >
-      <span aria-hidden="true">🎲</span>
-      {pending ? t("shuffling") : t("another")}
+      <span aria-hidden="true" className={pending ? "animate-spin" : ""}>
+        🎲
+      </span>
+      <span className="max-sm:sr-only">{pending ? t("shuffling") : t("another")}</span>
     </button>
   );
 }

@@ -14,6 +14,11 @@ test("stripHtml: tags, CDATA, scripts, whitespace", () => {
   );
 });
 
+test("stripHtml: HTML that arrives escaped", () => {
+  assert.equal(stripHtml("&lt;p&gt;Hello&lt;br /&gt;Tom &amp;amp; Jerry&lt;/p&gt;"), "Hello Tom & Jerry");
+  assert.equal(stripHtml("I &lt;3 radio, 1 &lt; 2 &gt; 0"), "I <3 radio, 1 < 2 > 0");
+});
+
 test("truncate: word boundary + ellipsis", () => {
   assert.equal(truncate("short", 10), "short");
   const out = truncate("The quick brown fox jumps over the lazy dog", 20);

@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useRef, useSyncExternalStore } from "react";
+import { useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { formatClock, isResumable } from "@/lib/episodes/clock";
 
 type Props = {
@@ -11,6 +11,13 @@ type Props = {
   /** Podcast title and cover, for the lock screen */
   podcast: string;
   artwork: string | null;
+  /**
+   * Compact mode: this content sits in one row with a big play button,
+   * and the full controls only unfold once the episode is started.
+   */
+  summary?: ReactNode;
+  /** Compact mode: extra text unfolded together with the controls */
+  details?: ReactNode;
 };
 
 const BACK = 15;
@@ -57,7 +64,7 @@ function seekBy(audio: HTMLAudioElement, delta: number) {
   audio.currentTime = Math.min(end, Math.max(0, audio.currentTime + delta));
 }
 
-function claimMediaSession(audio: HTMLAudioElement, { title, podcast, artwork }: Omit<Props, "src">) {
+function claimMediaSession(audio: HTMLAudioElement, { title, podcast, artwork }: Pick<Props, "title" | "podcast" | "artwork">) {
   if (!("mediaSession" in navigator)) return;
   navigator.mediaSession.metadata = new MediaMetadata({
     title,
@@ -98,10 +105,12 @@ function updateLockScreenPosition(audio: HTMLAudioElement) {
 
 // ── Player ───────────────────────────────────────────────────────────────────────────────────────
 
-export function EpisodePlayer({ src, title, podcast, artwork }: Props) {
+export function EpisodePlayer({ src, title, podcast, artwork, summary, details }: Props) {
   const t = useTranslations("episodes");
   const audioRef = useRef<HTMLAudioElement>(null);
   const lastSaved = useRef(0);
+  const [started, setStarted] = useState(false);
+  const [playing, setPlaying] = useState(false);
   // Read only in the browser: the server renders "nothing saved", so hydration always matches
   const saved = useSyncExternalStore(
     subscribe,
@@ -111,6 +120,7 @@ export function EpisodePlayer({ src, title, podcast, artwork }: Props) {
 
   function onPlay(e: React.SyntheticEvent<HTMLAudioElement>) {
     const audio = e.currentTarget;
+    setPlaying(true);
     // Starting one episode pauses any other one on the page
     document.querySelectorAll("audio").forEach((other) => other !== audio && other.pause());
     claimMediaSession(audio, { title, podcast, artwork });
@@ -141,9 +151,18 @@ export function EpisodePlayer({ src, title, podcast, artwork }: Props) {
 
   function onPause(e: React.SyntheticEvent<HTMLAudioElement>) {
     const audio = e.currentTarget;
+    setPlaying(false);
     if (audio.ended) return;
     writePosition(src, isResumable(audio.currentTime, audio.duration) ? audio.currentTime : null);
     notify();
+  }
+
+  function toggle() {
+    const audio = audioRef.current;
+    if (!audio) return;
+    setStarted(true);
+    if (audio.paused) audio.play().catch(() => {}); // the unfolded controls show the failure
+    else audio.pause();
   }
 
   function onEnded() {
@@ -158,7 +177,7 @@ export function EpisodePlayer({ src, title, podcast, artwork }: Props) {
   const skipClass =
     "shadow-brutal-sm press inline-flex min-h-10 min-w-14 cursor-pointer items-center justify-center border-[3px] border-ink bg-white px-3 font-black tabular-nums hover:bg-sun";
 
-  return (
+  const controls = (
     <div className="flex flex-col gap-3">
       <audio
         ref={audioRef}
@@ -191,6 +210,32 @@ export function EpisodePlayer({ src, title, podcast, artwork }: Props) {
             })}
           </span>
         )}
+      </div>
+    </div>
+  );
+
+  if (!summary) return controls;
+
+  return (
+    <div>
+      <div className="flex items-center gap-3 sm:gap-4">
+        <div className="min-w-0 flex-1">{summary}</div>
+        <button
+          type="button"
+          onClick={toggle}
+          aria-label={playing ? t("pause", { title }) : t("play", { title })}
+          className="shadow-brutal-sm grid size-14 shrink-0 cursor-pointer place-items-center border-[3px] border-ink bg-tomato transition-transform active:translate-y-0.5 sm:size-16"
+        >
+          {/* Play points right in every language, like on any player */}
+          <svg aria-hidden="true" viewBox="0 0 24 24" className="size-8" fill="currentColor">
+            {playing ? <path d="M5 4h5v16H5zM14 4h5v16h-5z" /> : <path d="M6 3l15 9-15 9z" />}
+          </svg>
+        </button>
+      </div>
+      {/* The audio element stays mounted while folded, so the button can start it */}
+      <div hidden={!started} className="mt-4">
+        {details}
+        {controls}
       </div>
     </div>
   );

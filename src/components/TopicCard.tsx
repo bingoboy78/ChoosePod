@@ -1,9 +1,17 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { softHyphens } from "@/lib/hyphens";
 import { TOPIC_BG, type Topic } from "@/lib/topics";
-import { Arrow } from "./ui/Arrow";
+import { PodcastArtwork } from "./PodcastArtwork";
 
-export function TopicCard({ topic }: { topic: Topic }) {
+interface Props {
+  topic: Topic;
+  /** Covers of the topic's top podcasts, best first (up to 5 are shown) */
+  covers: string[];
+}
+
+/** A topic as a stack of its podcasts' covers: people choose by covers, not by words. */
+export function TopicCard({ topic, covers }: Props) {
   const t = useTranslations("topics");
   const name = t(`items.${topic.slug}.name`);
 
@@ -11,20 +19,28 @@ export function TopicCard({ topic }: { topic: Topic }) {
     <Link
       href={`/${topic.slug}`}
       aria-label={t("open", { name })}
-      className={`press group flex h-full flex-col gap-4 border-4 border-ink p-5 ${TOPIC_BG[topic.color]}`}
+      className={`press flex h-full flex-col gap-3 border-4 border-ink p-3 sm:p-5 ${TOPIC_BG[topic.color]}`}
     >
-      <span
-        aria-hidden="true"
-        className="shadow-brutal-sm grid size-14 place-items-center border-[3px] border-ink bg-white text-3xl"
-      >
-        {topic.emoji}
+      {/* Three covers fit a phone tile; a wider tile has room for all five */}
+      <span className="@container flex">
+        {covers.slice(0, 5).map((src, i) => (
+          <span
+            key={src}
+            style={{ zIndex: 5 - i }}
+            className={`relative ${i > 0 ? "-ms-5" : ""} ${i > 2 ? "hidden @min-[14rem]:block" : ""}`}
+          >
+            <PodcastArtwork src={src} size={60} />
+          </span>
+        ))}
       </span>
-      <span className="flex flex-1 flex-col gap-1.5">
-        <span className="text-2xl font-black uppercase leading-none tracking-tight">{name}</span>
-        <span className="text-base font-medium leading-snug">{t(`items.${topic.slug}.description`)}</span>
-      </span>
-      <span className="grid size-11 place-items-center self-end border-[3px] border-ink bg-ink text-white transition-colors group-hover:bg-white group-hover:text-ink">
-        <Arrow />
+      <span className="flex flex-1 flex-col gap-1">
+        <span className="text-base font-black uppercase leading-tight tracking-tight sm:text-2xl">
+          <span aria-hidden="true" className="max-sm:hidden">
+            {topic.emoji}{" "}
+          </span>
+          {softHyphens(name)}
+        </span>
+        <span className="hidden text-base font-medium leading-snug sm:block">{t(`items.${topic.slug}.description`)}</span>
       </span>
     </Link>
   );

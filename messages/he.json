@@ -30,7 +30,6 @@
     "lastEpisode": "פרק חדש {date}",
     "serial": "סדרה",
     "explicit": "18+",
-    "viewEpisodes": "לפרקים",
     "viewEpisodesOf": "לפרקים של {title}",
     "emptyTopic": "אין פודקאסטים בנושא הזה. בחרו נושא אחר!",
     "changeTopic": "הנושאים שלי",
@@ -52,6 +51,7 @@
     "minutes": "{count} דק׳",
     "episodeNo": "פרק {n}",
     "play": "האזנה: {title}",
+    "pause": "השהיה: {title}",
     "back": "{seconds} שניות אחורה",
     "forward": "{seconds} שניות קדימה",
     "resumeAt": "ימשיך מ־<clock>{time}</clock>",
@@ -65,8 +65,7 @@
     "badge": "פרק אקראי",
     "serialBadge": "אקראי · מהפרק הראשון",
     "another": "פרק אחר",
-    "shuffling": "מחפשים…",
-    "morePodcast": "עוד מהפודקאסט הזה"
+    "shuffling": "מחפשים…"
   },
   "choose": {
     "title": "הנושאים שלך",

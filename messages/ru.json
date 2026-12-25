@@ -30,7 +30,6 @@
     "lastEpisode": "Новый выпуск {date}",
     "serial": "Сериал",
     "explicit": "18+",
-    "viewEpisodes": "Смотреть выпуски",
     "viewEpisodesOf": "Смотреть выпуски: {title}",
     "emptyTopic": "В этой теме подкастов нет. Выберите другую!",
     "changeTopic": "Мои темы",
@@ -52,6 +51,7 @@
     "minutes": "{count} мин",
     "episodeNo": "Эпизод {n}",
     "play": "Слушать: {title}",
+    "pause": "Пауза: {title}",
     "back": "Назад на {seconds} секунд",
     "forward": "Вперёд на {seconds} секунд",
     "resumeAt": "Продолжит с <clock>{time}</clock>",
@@ -65,8 +65,7 @@
     "badge": "Случайный выпуск",
     "serialBadge": "Случайный · с первой серии",
     "another": "Другой выпуск",
-    "shuffling": "Ищем…",
-    "morePodcast": "Ещё из этого подкаста"
+    "shuffling": "Ищем…"
   },
   "choose": {
     "title": "Ваши темы",

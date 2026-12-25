@@ -45,7 +45,7 @@ function SwitcherButtons({ pending, onPick }: { pending: boolean; onPick: ((l: L
             aria-pressed={active}
             disabled={pending || !onPick}
             onClick={() => onPick?.(locale)}
-            className={`min-h-10 min-w-11 cursor-pointer px-2.5 text-sm font-black ${
+            className={`min-h-10 min-w-10 cursor-pointer px-1.5 text-xs sm:min-w-11 sm:px-2.5 sm:text-sm font-black ${
               i > 0 ? "border-s-[3px] border-ink" : ""
             } ${active ? "bg-ink text-white" : "hover:bg-sun"}`}
           >

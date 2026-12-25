@@ -4,10 +4,10 @@ import { Link } from "@/i18n/navigation";
 import type { CatalogPodcast } from "@/lib/catalog/types";
 import { getEpisodePick } from "@/lib/episodes/get";
 import { chooseEpisode, shuffle } from "@/lib/episodes/lucky";
+import { softHyphens } from "@/lib/hyphens";
 import { EpisodePlayer } from "./EpisodePlayer";
 import { PodcastArtwork } from "./PodcastArtwork";
 import { ShuffleButton } from "./ShuffleButton";
-import { Badge } from "./ui/Badge";
 
 // A feed that doesn't answer is skipped; after this many tries the block just stays away
 const MAX_TRIES = 3;
@@ -37,58 +37,64 @@ export async function LuckyEpisode({ candidates, langsQuery, showTopic = false }
     }
     if (!episode?.audioUrl) continue;
 
+    const published = episode.publishedAt ? new Date(episode.publishedAt) : null;
+    const facts = [
+      showTopic && softHyphens(tt(`items.${topic}.name`)),
+      episode.durationMinutes !== null && te("minutes", { count: episode.durationMinutes }),
+      published &&
+        format.dateTime(published, {
+          day: "numeric",
+          month: "short",
+          // The year only matters for older episodes
+          year: published.getFullYear() === new Date().getFullYear() ? undefined : "numeric",
+        }),
+    ].filter(Boolean);
+
     return (
-      <section aria-labelledby="lucky-title" className="shadow-brutal-lg animate-rise border-4 border-ink bg-sun p-5 sm:p-8">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          <h2 id="lucky-title" className="text-2xl font-black uppercase tracking-tight sm:text-3xl">
-            {t("title")}
-          </h2>
-          <Badge className="bg-white" tilt="right">
-            {podcast.serial ? t("serialBadge") : t("badge")}
-          </Badge>
-        </div>
-
-        <div className="mt-5 flex flex-col gap-4 border-4 border-ink bg-white p-4 sm:p-6">
-          <div className="flex items-start gap-4">
-            <PodcastArtwork src={podcast.artworkUrl} size={72} />
-            <div className="min-w-0">
-              <p className="text-sm font-black uppercase tracking-tight" dir="auto">
-                {podcast.title}
-                {showTopic && <span className="font-bold normal-case"> · {tt(`items.${topic}.name`)}</span>}
-              </p>
-              <h3 className="mt-1 text-xl font-black leading-tight sm:text-2xl" dir="auto">
-                {episode.title}
-              </h3>
-              <p className="mt-2 flex flex-wrap gap-2 text-sm font-bold">
-                {episode.publishedAt && (
-                  <time dateTime={episode.publishedAt} className="border-2 border-ink bg-cream px-2 py-0.5">
-                    {format.dateTime(new Date(episode.publishedAt), { day: "numeric", month: "long", year: "numeric" })}
-                  </time>
-                )}
-                {episode.durationMinutes !== null && (
-                  <span className="border-2 border-ink bg-cream px-2 py-0.5">
-                    {te("minutes", { count: episode.durationMinutes })}
-                  </span>
-                )}
-              </p>
-            </div>
+      <section aria-labelledby="lucky-title" className="animate-rise border-4 border-ink bg-sun p-3 sm:p-6">
+        <div className="mb-3 flex items-center justify-between gap-3 sm:mb-4">
+          <div>
+            <h2 id="lucky-title" className="text-lg font-black uppercase leading-tight tracking-tight sm:text-2xl">
+              {t("title")}
+            </h2>
+            <p className="text-sm font-semibold">{podcast.serial ? t("serialBadge") : t("badge")}</p>
           </div>
-          {episode.description && (
-            <p className="line-clamp-3 leading-relaxed" dir="auto">
-              {episode.description}
-            </p>
-          )}
-          <EpisodePlayer src={episode.audioUrl} title={episode.title} podcast={podcast.title} artwork={podcast.artworkUrl} />
+          <ShuffleButton />
         </div>
 
-        <div className="mt-5 flex flex-wrap items-center gap-4">
-          <ShuffleButton />
-          <Link
-            href={{ pathname: `/${topic}/${podcast.id}`, query: { langs: langsQuery } }}
-            className="font-black underline decoration-4 underline-offset-4 hover:bg-white"
-          >
-            {t("morePodcast")}
-          </Link>
+        <div className="border-[3px] border-ink bg-white p-3 sm:p-4">
+          <EpisodePlayer
+            key={episode.audioUrl} // a new pick starts folded and paused
+            src={episode.audioUrl}
+            title={episode.title}
+            podcast={podcast.title}
+            artwork={podcast.artworkUrl}
+            summary={
+              <div className="flex items-center gap-3 sm:gap-4">
+                <PodcastArtwork src={podcast.artworkUrl} size={80} />
+                <div className="min-w-0">
+                  <Link
+                    href={{ pathname: `/${topic}/${podcast.id}`, query: { langs: langsQuery } }}
+                    className="line-clamp-1 text-sm font-bold underline decoration-2 underline-offset-2"
+                    dir="auto"
+                  >
+                    {podcast.title}
+                  </Link>
+                  <h3 className="mt-0.5 line-clamp-3 text-base font-black leading-tight sm:text-xl" dir="auto">
+                    {episode.title}
+                  </h3>
+                  <p className="mt-1 text-xs font-semibold">{facts.join(" · ")}</p>
+                </div>
+              </div>
+            }
+            details={
+              episode.description && (
+                <p className="mb-3 line-clamp-3 leading-snug" dir="auto">
+                  {episode.description}
+                </p>
+              )
+            }
+          />
         </div>
       </section>
     );
@@ -99,5 +105,5 @@ export async function LuckyEpisode({ candidates, langsQuery, showTopic = false }
 
 /** Same footprint as the block, so the list below doesn't jump when it arrives */
 export function LuckyEpisodeSkeleton() {
-  return <div aria-hidden="true" className="shadow-brutal-lg h-80 animate-pulse border-4 border-ink bg-sun/60" />;
+  return <div aria-hidden="true" className="h-48 animate-pulse border-4 border-ink bg-sun/60 sm:h-56" />;
 }

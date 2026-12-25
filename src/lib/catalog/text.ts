@@ -29,13 +29,16 @@ export function decodeEntities(s: string): string {
 }
 
 export function stripHtml(input: string): string {
-  return decodeEntities(
+  const once = decodeEntities(
     input
       .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
       .replace(/<(script|style)[\s\S]*?<\/\1>/gi, " ")
       .replace(/<br\s*\/?>|<\/p>|<\/li>/gi, " ")
       .replace(/<[^>]+>/g, " "),
-  )
+  );
+  // Some feeds escape their HTML ("&lt;p&gt;"), so tags only show up after decoding.
+  // A letter right after "<" is required: "a < b" and "<3" are text, not tags.
+  return decodeEntities(once.replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, " ").replace(/<\/?[a-z][^>]*>/gi, " "))
     .replace(/\s+/g, " ")
     .trim();
 }

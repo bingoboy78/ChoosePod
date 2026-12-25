@@ -30,7 +30,6 @@
     "lastEpisode": "New episode {date}",
     "serial": "Serial",
     "explicit": "18+",
-    "viewEpisodes": "View episodes",
     "viewEpisodesOf": "View episodes of {title}",
     "emptyTopic": "No podcasts in this topic yet. Pick another one!",
     "changeTopic": "My topics",
@@ -52,6 +51,7 @@
     "minutes": "{count} min",
     "episodeNo": "Episode {n}",
     "play": "Play: {title}",
+    "pause": "Pause: {title}",
     "back": "Back {seconds} seconds",
     "forward": "Forward {seconds} seconds",
     "resumeAt": "Picks up at <clock>{time}</clock>",
@@ -65,8 +65,7 @@
     "badge": "Random pick",
     "serialBadge": "Random pick · from episode 1",
     "another": "Another one",
-    "shuffling": "Shuffling…",
-    "morePodcast": "More from this podcast"
+    "shuffling": "Shuffling…"
   },
   "choose": {
     "title": "Your topics",

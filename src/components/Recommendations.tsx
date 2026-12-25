@@ -26,7 +26,7 @@ export async function Recommendations({ topic, langsParam }: RecommendationsProp
   const showLanguage = langs.length > 1;
 
   return (
-    <div className="mt-10 flex flex-col gap-14">
+    <div className="mt-5 flex flex-col gap-8 sm:mt-8 sm:gap-12">
       {/* First thing on the page: something to press play on right away */}
       {popular.length + emerging.length > 0 && (
         <Suspense fallback={<LuckyEpisodeSkeleton />}>
